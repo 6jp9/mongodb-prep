@@ -1,0 +1,22 @@
+use <db-name> -- to change db
+db -- to know the current working db
+db.<collection>.<operation>{<perameters>} 
+    collection -- just like table in terms of rdbms
+    operation -- operation to be performed on the document (documnt -- record in terms of rdbms)
+    perameters -- fields and data or querysets
+
+operation:
+    insertOne -- to insert one document
+        ex: db.books.insertOne({name:"solo leveling",rating:9.5,chapters:210})
+    
+    insertMany -- to insert multiple documents
+        ex: db.books.insertMany([{name:"solo leveling",rating:9.5,chapters:210},{name:"the greatest estate developer",rating:9.8,chapters:280}])
+
+    findOne -- to print the one specific document (similar select querie in sql)
+        ex: db.books.findOne({name:"solo leveling"})
+    
+    find -- to print the specific documents(multiple)
+        ex: db.books.find() <-- print top 20, since no condition is mentioned
+            db.books.find({ rating: { $gt: 9 } }) <--(gt=greater than)
+                            --similarly $lt,$gte, $lte, $ne
+
