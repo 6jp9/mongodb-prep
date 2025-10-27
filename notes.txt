@@ -5,18 +5,71 @@ db.<collection>.<operation>{<perameters>}
     operation -- operation to be performed on the document (documnt -- record in terms of rdbms)
     perameters -- fields and data or querysets
 
-operation:
+methods:
     insertOne -- to insert one document
-        ex: db.books.insertOne({name:"solo leveling",rating:9.5,chapters:210})
+        ex: db.books.insertOne({name:"solo leveling",rating:9.5,chapters:210,geners:['fantasy','action']})
     
     insertMany -- to insert multiple documents
-        ex: db.books.insertMany([{name:"solo leveling",rating:9.5,chapters:210},{name:"the greatest estate developer",rating:9.8,chapters:280}])
+        ex: db.books.insertMany([{name:"solo leveling",rating:9.5,chapters:210,geners:['fantasy','action']},{name:"the greatest estate developer",rating:9.8,chapters:280,geners:['fantasy','Isekai','comedy']}])
 
-    findOne -- to print the one specific document (similar select querie in sql)
-        ex: db.books.findOne({name:"solo leveling"})
-    
     find -- to print the specific documents(multiple)
-        ex: db.books.find() <-- print top 20, since no condition is mentioned
+        ex: db.books.find() <-- print top 20, since no condition is mentioned. 
+                it -- to iterate next 20 docs
+
+            db.books.find({name:"solo leveling"})
+
+            db.books.find({},{name:1,rating:1}) -- to display only name, rating field
+
+            db.books.find({ geners: "comedy" }) -- MongoDB automatically checks inside arrays when you match a field directly like { geners: "comedy" }
+            or
+            db.books.find({ geners: { $in: ["comedy"] } }) using 'in' membership operator
+
+
             db.books.find({ rating: { $gt: 9 } }) <--(gt=greater than)
                             --similarly $lt,$gte, $lte, $ne
+
+            db.books.findOne({name:"solo leveling"}) -- displays one(first occured) doc with name solo leveling, even if there are multiple doc with same name.
+
+    method chaining -- we can use one method after the another method to get a desired output
+        count():
+            db.books.find().count() -- to display the count of docs in the collection
+            db.books.find({name:"solo leveling"}).count() -- displays 2, since 2 docs with name solo leveling
+
+        limit():
+            db.books.find().limit(2) -- displays two docs
+            db.books.find(<some condition>).limit(n)
+            
+        sort():
+            db.books.find(<condition>).sort({name:1}) -- to display in ascending order sort by name.( -1 for descending order)
+            db.books.find().sort({rating:-1}).limit(3) -- to display top 3 docs with highest rating.
+
+            
+operators:
+    -- operators starts with $ symbol 
+    relational operator:
+        like $gt, $lt,$gte, $lte, $ne    
+
+    logical operators:    
+                $or -- or operatior
+                $and -- and operator
+                $not -- not operator
+        syntax:
+            db.books.find({$or:[{condition 1},{condition 2}]}
+        ex:
+            db.books.find({$or:[{rating:{$gt:8}},{rating:{$lte:9.5}}]}
+
+    membership operators:
+            $in, $nin
+            ex:
+                db.......find({rating:{$in:[7,8,9]}})
+                db.books.find({ geners: { $in: ["comedy"] } })
+
+                db.books.find({ geners: { $nin: ["comedy"] } })
+
+
+Nested Documents:
+    -- docs inside a doc
+    ex: db.comics.insertOne(name:"solo leveling",rating:9.5,reviews:[{name:"jp",comment:"GOATed series", rating:10},{name:"tony",comment:"worth reading!",rating:9}])
+
+    
 
