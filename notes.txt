@@ -30,7 +30,18 @@ methods:
 
             db.books.findOne({name:"solo leveling"}) -- displays one(first occured) doc with name solo leveling, even if there are multiple doc with same name.
 
-    method chaining -- we can use one method after the another method to get a desired output
+    update:
+        to do update, we need to select document and  change with a condition. There are two possible ways
+          i. updateOne: it updates only first document that matched the condition.
+                 db.collection-name.updateOne({"Tilte":"vikram"},{$set:{"Title":"vikram2"}})
+          ii. updateMany: it updates all the documents that matches the condition.
+                 db.collection-name.updateMany({"Tilte":"vikram"},{$set:{"Title":"vikram2"}})
+    delete:
+        delete specific documents: db.collection-name.deleteMany{(filterobject)
+            db.movies.deleteOne({"Title":"pushpa"}) -- it will delete only first document with title "pushpa"
+            db.movies.deleteMany({"Title":"pushpa"}) -- it will delete all documents with title "pushpa"
+
+method chaining -- we can use one method after the another method to get a desired output
         count():
             db.books.find().count() -- to display the count of docs in the collection
             db.books.find({name:"solo leveling"}).count() -- displays 2, since 2 docs with name solo leveling
