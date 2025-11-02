@@ -20,11 +20,6 @@ methods:
 
             db.books.find({},{name:1,rating:1}) -- to display only name, rating field
 
-            db.books.find({ geners: "comedy" }) -- MongoDB automatically checks inside arrays when you match a field directly like { geners: "comedy" }
-            or
-            db.books.find({ geners: { $in: ["comedy"] } }) using 'in' membership operator
-
-
             db.books.find({ rating: { $gt: 9 } }) <--(gt=greater than)
                             --similarly $lt,$gte, $lte, $ne
 
@@ -36,6 +31,14 @@ methods:
                  db.collection-name.updateOne({"Tilte":"vikram"},{$set:{"Title":"vikram2"}})
           ii. updateMany: it updates all the documents that matches the condition.
                  db.collection-name.updateMany({"Tilte":"vikram"},{$set:{"Title":"vikram2"}})
+
+                db.collection-name.updateOne({title:'vikram},{$inc:{rating:2}}) -- to increment reting by 2, for drecrement use '-n' ex: {$inc:{rating:-2})
+
+                db.books.updateOne({name:"the greatest estate developer"}, {$pull:{geners:"Isekai"}}) -- removes the "Isekai" from geners 
+                db.books.updateOne({name:"the greatest estate developer"}, {$push:{geners:"Reincartion"}}) -- pushs the "Reincartion" into geners 
+                $pull,$push comes under update operations
+                -- we can push multiple values into to array using $each
+                db.books.updateOne({name:"solo leveling"}), {$push:{geners:{$each:['system','rpg']}}} -- pushes each tag into the geners array.
     delete:
         delete specific documents: db.collection-name.deleteMany{(filterobject)
             db.movies.deleteOne({"Title":"pushpa"}) -- it will delete only first document with title "pushpa"
@@ -78,9 +81,20 @@ operators:
                 db.books.find({ geners: { $nin: ["comedy"] } })
 
 
+quering arrays in a collection:
+
+            db.books.find({ geners: "comedy" }) -- MongoDB automatically checks inside arrays when you match a field directly like { geners: "comedy" }
+
+            db.books.find({ geners: ["comedy"] }) -- returns the docs with only comedy as the gener.
+
+            db.books.find({geners:{$all:['comedy','fantasy']}}) --- returns doc with both fantasy and comedy as its gener.
+    
+
 Nested Documents:
     -- docs inside a doc
     ex: db.comics.insertOne(name:"solo leveling",rating:9.5,reviews:[{name:"jp",comment:"GOATed series", rating:10},{name:"tony",comment:"worth reading!",rating:9}])
 
-    
-
+quering these:
+        db.comics.find({"reviews.name":"jp"})  -- returns the comic which was reviewed by 'jp'.
+    Note: if we are using '.' notation in a property name we need to keep that in quotes
+ 
